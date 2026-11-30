@@ -28,13 +28,34 @@ from .sampling_lifecycle import install_sampling_lifecycle
 
 LOGGER = logging.getLogger(__name__)
 
+ENTROPY_PRESETS = {
+    "off": (False, 0.0, 0.0),
+    "2B": (True, 0.10, 4.0),
+    "2.9B": (True, 2.0, 0.0),
+}
+
 
 class AnimaAFMModelPatch(io.ComfyNode):
+    # Keep the original node ID and input order for saved workflows and API clients.
+    _legacy_entropy = True
+
     @classmethod
     def define_schema(cls) -> io.Schema:
+        if cls._legacy_entropy:
+            entropy_inputs = [
+                io.Boolean.Input("entropy_gate", default=False),
+                io.Float.Input("beta", default=20.0, min=0.0, max=100.0, step=0.1, advanced=True),
+                io.Float.Input("gamma", default=4.0, min=0.0, max=100.0, step=0.1, advanced=True),
+            ]
+        else:
+            entropy_inputs = [io.Combo.Input(
+                "entropy_preset", options=list(ENTROPY_PRESETS), default="off",
+                tooltip="2B: beta 0.10, gamma 4.  2.9B: beta 2, gamma 0.  Off disables entropy gating.",
+            )]
         return io.Schema(
-            node_id="AnimaAFMModelPatch",
-            display_name="Anima AFM Model Patch",
+            node_id=cls.__name__,
+            display_name="Anima AFM Model Patch (Legacy)" if cls._legacy_entropy else "Anima AFM Model Patch",
+            is_deprecated=cls._legacy_entropy,
             category="model_patches/anima",
             description="Training-free AFM patch for Anima/Cosmos DiT cross-attention logits.",
             search_aliases=["anima afm", "attention frequency modulation", "cross attention fft"],
@@ -49,9 +70,7 @@ class AnimaAFMModelPatch(io.ComfyNode):
                 io.Combo.Input("schedule", options=SCHEDULES, default="curve"),
                 io.Combo.Input("branch_mode", options=BRANCH_MODES, default="both"),
                 io.Combo.Input("zero_strength_mode", options=ZERO_STRENGTH_MODES, default="observe", advanced=True),
-                io.Boolean.Input("entropy_gate", default=False),
-                io.Float.Input("beta", default=20.0, min=0.0, max=100.0, step=0.1, advanced=True),
-                io.Float.Input("gamma", default=4.0, min=0.0, max=100.0, step=0.1, advanced=True),
+                *entropy_inputs,
                 io.Boolean.Input("preserve_dc", default=True, advanced=True),
                 io.Boolean.Input("soft_mask", default=True, advanced=True),
                 io.Float.Input("mask_width", default=0.05, min=0.0, max=0.5, step=0.01, advanced=True),
@@ -193,10 +212,19 @@ class AnimaAFMModelPatch(io.ComfyNode):
         return io.NodeOutput(patched)
 
 
+class AnimaAFMModelPatchPresets(AnimaAFMModelPatch):
+    _legacy_entropy = False
+
+    @classmethod
+    def execute(cls, model, entropy_preset="off", **inputs) -> io.NodeOutput:
+        gate, beta, gamma = ENTROPY_PRESETS[entropy_preset]
+        return super().execute(model=model, entropy_gate=gate, beta=beta, gamma=gamma, **inputs)
+
+
 class AnimaAFMExtension(ComfyExtension):
     @override
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [AnimaAFMModelPatch]
+        return [AnimaAFMModelPatchPresets, AnimaAFMModelPatch]
 
 
 async def comfy_entrypoint() -> AnimaAFMExtension:

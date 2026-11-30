@@ -36,7 +36,7 @@
     },
     {
       "id": 3,
-      "type": "AnimaAFMModelPatch",
+      "type": "AnimaAFMModelPatchPresets",
       "pos": [
         450,
         0
@@ -65,7 +65,7 @@
         }
       ],
       "properties": {
-        "Node name for S&R": "AnimaAFMModelPatch"
+        "Node name for S&R": "AnimaAFMModelPatchPresets"
       },
       "widgets_values": [
         "edit",
@@ -76,9 +76,7 @@
         "curve",
         "both",
         "observe",
-        false,
-        20,
-        4,
+        "2.9B",
         true,
         true,
         0.05,

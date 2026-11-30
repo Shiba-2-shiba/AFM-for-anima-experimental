@@ -12,6 +12,16 @@ This node is Anima-only. It does not implement a Stable Diffusion 1.5 U-Net path
 
 Connect it after the Anima model loader and before sampling.
 
+The `entropy_preset` list sets entropy gating and its two coefficients. New nodes default to `off`.
+
+| Selection | Entropy gate | Beta | Gamma |
+| --- | --- | ---: | ---: |
+| `off` | Off | — | — |
+| `2B` | On | 0.10 | 4 |
+| `2.9B` | On | 2 | 0 |
+
+Existing API prompts can still use the original `AnimaAFMModelPatch` class with manual coefficients. The editor upgrades ordinary saved nodes with matching settings to the list. Nodes using other active coefficients or connected parameter sockets retain their legacy controls.
+
 ## Model-specific workflows
 
 Open either JSON in ComfyUI to load the model, prompt, sampler, and AFM settings used in the onsen illustration study.
@@ -21,7 +31,7 @@ Open either JSON in ComfyUI to load the model, prompt, sampler, and AFM settings
 | [paleVeil Anima 2B](examples/anima_afm_paleveil_2b.json) | 0.60 | 0.50 | 0.00 | 1.00 |
 | [Anima Delta Mix 2.9B V8](examples/anima_afm_delta_mix_2.9b.json) | 0.60 | 0.25 | 0.45 | 1.00 |
 
-Both use `curve`, `branch_mode=both`, `scope_mode=all`, and `entropy_gate=false`. The 2B preset increased detail in fabric and stone across three seeds. The 2.9B preset starts later to preserve the original pose and shading. For stronger shoulder ties and lanterns on 2.9B, raise strength to 1.00 with the same start and end. This also intensified eye highlights in the study.
+Both use `curve`, `branch_mode=both`, `scope_mode=all`, and the matching entropy preset. Select `off` to reproduce the original gate-off comparison. The 2.9B workflow starts later to preserve the original pose and shading.
 
 The workflows use a fixed seed, 24 steps, CFG 4, and `er_sde` with the `simple` scheduler. If you change the 768 × 1024 latent size, update the AFM node's explicit image width and height to match.
 
@@ -39,7 +49,7 @@ Recommended protocol:
    Expected: image should match true baseline; log should show eligible shapes but edited=0.
 3. Manual no-op diagnostic: mode=edit, strength=0.0, zero_strength_mode=manual only for testing.
    Expected: may differ slightly from true baseline due to manual attention backend; do not use as image baseline.
-4. Edit sweep: mode=edit, entropy_gate=false, strength=0.05, 0.1, 0.2.
+4. Edit sweep: mode=edit, entropy_preset=off, strength=0.05, 0.1, 0.2.
 5. Branch sweep after branch preservation fix: branch_mode=both, positive_only, negative_only.
 6. Spectral debug: spectral_diag=sampled, diagnostic_branch=both_separate, diagnostic_call_indices=0,7,14,21,27 for one short run only.
 ```

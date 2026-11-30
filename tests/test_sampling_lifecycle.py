@@ -121,7 +121,7 @@ class SamplingLifecycleTests(unittest.TestCase):
         self.k = torch.randn(1, 1, 3, 2, generator=generator)
         self.v = torch.randn(1, 1, 3, 2, generator=generator)
 
-    def make_patch(self, model=None, **changes):
+    def make_patch(self, model=None, node_type=None, **changes):
         settings = dict(mode="observe", strength=0.2, cutoff=0.25, start_percent=0.0, end_percent=1.0,
                         schedule="constant", branch_mode="both", zero_strength_mode="observe", entropy_gate=False,
                         beta=20.0, gamma=4.0, preserve_dc=True, soft_mask=True, mask_width=0.05,
@@ -129,7 +129,25 @@ class SamplingLifecycleTests(unittest.TestCase):
                         max_peak_mib=4096.0, target_call_indices="all", scope_mode="all", stage_scope="",
                         jsonl_path=str(self.log_path))
         settings.update(changes)
-        return self.nodes.AnimaAFMModelPatch.execute(model or FakeModelPatcher(), **settings)[0]
+        if "entropy_preset" in settings:
+            for key in ("entropy_gate", "beta", "gamma"):
+                del settings[key]
+        node_type = node_type or self.nodes.AnimaAFMModelPatch
+        return node_type.execute(model or FakeModelPatcher(), **settings)[0]
+
+    def test_entropy_presets_pass_the_studied_coefficients_to_sampling(self):
+        for preset, expected in [("off", (False, 0.0, 0.0)), ("2B", (True, 0.1, 4.0)),
+                                 ("2.9B", (True, 2.0, 0.0))]:
+            with self.subTest(preset=preset), patch.object(self.nodes, "install_sampling_lifecycle") as install:
+                self.make_patch(node_type=self.nodes.AnimaAFMModelPatchPresets, entropy_preset=preset)
+                config = install.call_args.args[1]
+                self.assertEqual((config.entropy_gate, config.beta, config.gamma), expected)
+
+    def test_legacy_entropy_coefficients_are_preserved(self):
+        with patch.object(self.nodes, "install_sampling_lifecycle") as install:
+            self.make_patch(entropy_gate=True, beta=0.5, gamma=16.0)
+            config = install.call_args.args[1]
+            self.assertEqual((config.entropy_gate, config.beta, config.gamma), (True, 0.5, 16.0))
 
     def records(self):
         if not self.log_path.exists():

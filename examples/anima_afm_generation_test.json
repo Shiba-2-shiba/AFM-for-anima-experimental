@@ -59,7 +59,7 @@
     },
     {
       "id": 3,
-      "type": "AnimaAFMModelPatch",
+      "type": "AnimaAFMModelPatchPresets",
       "pos": [
         -120,
         40
@@ -88,22 +88,23 @@
         }
       ],
       "properties": {
-        "Node name for S&R": "AnimaAFMModelPatch"
+        "Node name for S&R": "AnimaAFMModelPatchPresets"
       },
       "widgets_values": [
+        "edit",
         0.2,
         0.25,
         0.0,
         1.0,
         "curve",
         "both",
-        false,
-        20.0,
-        4.0,
+        "observe",
+        "off",
         true,
         true,
         0.05,
         "summary",
+        "text",
         "fallback"
       ]
     },
