@@ -12,6 +12,19 @@ This node is Anima-only. It does not implement a Stable Diffusion 1.5 U-Net path
 
 Connect it after the Anima model loader and before sampling.
 
+## Model-specific workflows
+
+Open either JSON in ComfyUI to load the model, prompt, sampler, and AFM settings used in the onsen illustration study.
+
+| Workflow | Strength | Cutoff | Start | End |
+| --- | ---: | ---: | ---: | ---: |
+| [paleVeil Anima 2B](examples/anima_afm_paleveil_2b.json) | 0.60 | 0.50 | 0.00 | 1.00 |
+| [Anima Delta Mix 2.9B V8](examples/anima_afm_delta_mix_2.9b.json) | 0.60 | 0.25 | 0.45 | 1.00 |
+
+Both use `curve`, `branch_mode=both`, `scope_mode=all`, and `entropy_gate=false`. The 2B preset increased detail in fabric and stone across three seeds. The 2.9B preset starts later to preserve the original pose and shading. For stronger shoulder ties and lanterns on 2.9B, raise strength to 1.00 with the same start and end. This also intensified eye highlights in the study.
+
+The workflows use a fixed seed, 24 steps, CFG 4, and `er_sde` with the `simple` scheduler. If you change the 768 × 1024 latent size, update the AFM node's explicit image width and height to match.
+
 ## Initial Validation
 
 For the post-fix hardware protocol, controls, failure gates, and blinded multi-seed quality evaluation, see [the Japanese hardware validation plan](docs/hardware-validation-plan-ja.md). This is a plan, not a claim of completed GPU/ComfyUI validation. Historical logs and image examples do not validate the current revision.

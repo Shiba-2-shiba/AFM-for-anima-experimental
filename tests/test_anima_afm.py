@@ -788,16 +788,23 @@ class AnimaAFMTests(unittest.TestCase):
 
     def test_install_anima_block_metadata_wrappers_uses_object_patches(self):
         diffusion_model = FakeDiffusionModel(block_count=3)
+        attention = diffusion_model.blocks[0].cross_attn
+        attention.k_norm = nn.LayerNorm(8)
+        weight_paths = set(diffusion_model.state_dict())
         patcher = FakeModelPatcher(diffusion_model)
         installed = install_anima_block_metadata_wrappers(patcher)
 
         self.assertEqual(installed, 3)
         self.assertEqual(sorted(patcher.patches), [
-            "diffusion_model.blocks.0.cross_attn",
-            "diffusion_model.blocks.1.cross_attn",
-            "diffusion_model.blocks.2.cross_attn",
+            "diffusion_model.blocks.0.cross_attn.forward",
+            "diffusion_model.blocks.1.cross_attn.forward",
+            "diffusion_model.blocks.2.cross_attn.forward",
         ])
-        self.assertIsInstance(diffusion_model.blocks[0].cross_attn, AnimaAFMBlockMetadataWrapper)
+        self.assertIs(diffusion_model.get_submodule("blocks.0.cross_attn.k_norm"), attention.k_norm)
+        self.assertEqual(set(diffusion_model.state_dict()), weight_paths)
+        install_anima_block_metadata_wrappers(patcher)
+        attention(torch.zeros(1), transformer_options={})
+        self.assertEqual([s["block_index"] for s in attention.seen], [0])
 
     def test_spectral_diag_reports_rho_delta(self):
         torch.manual_seed(26)

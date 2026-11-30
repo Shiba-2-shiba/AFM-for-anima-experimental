@@ -962,9 +962,10 @@ def _spatial_shape_candidates_from_call(args: tuple[Any, ...], kwargs: dict[str,
 
 
 class AnimaAFMBlockMetadataWrapper(nn.Module):
-    def __init__(self, original: nn.Module, block_index: int, block_count: int, block_path: str):
+    def __init__(self, original: nn.Module, block_index: int, block_count: int, block_path: str, original_forward=None):
         super().__init__()
-        self.original = original
+        self.module_class = type(original).__name__
+        self.original_forward = original_forward if original_forward is not None else original.forward
         self.block_index = int(block_index)
         self.block_count = int(block_count)
         self.block_path = block_path
@@ -978,7 +979,7 @@ class AnimaAFMBlockMetadataWrapper(nn.Module):
             kwargs["transformer_options"] = transformer_options
             created_options = True
         if not isinstance(transformer_options, dict):
-            return self.original(*args, **kwargs)
+            return self.original_forward(*args, **kwargs)
 
         patch_values = {
             "_anima_afm_cross_attention": _AFM_CROSS_ATTENTION,
@@ -987,7 +988,7 @@ class AnimaAFMBlockMetadataWrapper(nn.Module):
             "block_index": self.block_index,
             "module_path": self.block_path,
             "block_path": self.block_path,
-            "module_class": self.original.__class__.__name__,
+            "module_class": self.module_class,
             "stage_tag": self.stage_tag,
             "afm_scope": self.stage_tag,
         }
@@ -1002,19 +1003,13 @@ class AnimaAFMBlockMetadataWrapper(nn.Module):
         missing = {key for key in patch_values if key not in transformer_options}
         transformer_options.update(patch_values)
         try:
-            return self.original(*args, **kwargs)
+            return self.original_forward(*args, **kwargs)
         finally:
             for key, value in previous.items():
                 if key in missing:
                     transformer_options.pop(key, None)
                 else:
                     transformer_options[key] = value
-
-
-def unwrap_afm_block_metadata_wrapper(module: Any) -> Any:
-    while isinstance(module, AnimaAFMBlockMetadataWrapper):
-        module = module.original
-    return module
 
 
 def install_anima_block_metadata_wrappers(model_patcher: Any) -> int:
@@ -1037,14 +1032,22 @@ def install_anima_block_metadata_wrappers(model_patcher: Any) -> int:
         block = blocks[index]
         if not hasattr(block, "cross_attn"):
             continue
-        original = unwrap_afm_block_metadata_wrapper(getattr(block, "cross_attn"))
+        original = block.cross_attn
+        block_path = f"diffusion_model.blocks.{index}.cross_attn"
+        path = f"{block_path}.forward"
+        previous = getattr(model_patcher, "object_patches", {}).get(path, original.forward)
+        owner = getattr(previous, "__self__", None)
+        if isinstance(owner, AnimaAFMBlockMetadataWrapper):
+            previous = owner.original_forward
         wrapper = AnimaAFMBlockMetadataWrapper(
             original=original,
             block_index=index,
             block_count=block_count,
-            block_path=f"diffusion_model.blocks.{index}.cross_attn",
+            block_path=block_path,
+            original_forward=previous,
         )
-        model_patcher.add_object_patch(f"diffusion_model.blocks.{index}.cross_attn", wrapper)
+        # Keep weight paths stable for ComfyUI's dynamic VRAM loader.
+        model_patcher.add_object_patch(path, wrapper.forward)
         installed += 1
     return installed
 
