@@ -20,7 +20,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "## Anima AFM generation smoke test\n\nRequired files:\n- diffusion_models/anima-preview2.safetensors\n- text_encoders/qwen_3_06b_base.safetensors\n- vae/qwen_image_vae.safetensors\n\nIf your Anima checkpoint has another name, change only the UNETLoader model widget.\n\nTest protocol:\n1. Run once with strength=0.0 for baseline/parity.\n2. Run with strength=0.2 to confirm AFM path executes.\n3. Watch the ComfyUI console for [AnimaAFM] summary logs and fallback counts."
+        "## Anima Base quick start\n\nSelect the Anima Base checkpoint, Qwen text encoder, and Qwen-Image VAE in the loaders.\n\nAFM starts at strength 0.20 with entropy off. The 512 × 512 dimensions in the patch match the LATENT.\n\nCheck the ComfyUI console for [AnimaAFM] edit and fallback counts. For a reference image, connect the sampler directly to the model loader and keep the seed fixed."
       ],
       "color": "#233",
       "bgcolor": "#355"
@@ -53,7 +53,7 @@
         "Node name for S&R": "UNETLoader"
       },
       "widgets_values": [
-        "anima-preview2.safetensors",
+        "anima-base-v1.0.safetensors",
         "default"
       ]
     },
@@ -105,7 +105,28 @@
         0.05,
         "summary",
         "text",
-        "fallback"
+        "fallback",
+        1024,
+        4096,
+        "all",
+        "off",
+        "0",
+        false,
+        1,
+        "both_separate",
+        "",
+        3,
+        "block_scope",
+        "",
+        "",
+        "early",
+        "explicit_pixels",
+        512,
+        512,
+        0,
+        0,
+        16,
+        0.001
       ]
     },
     {
@@ -240,7 +261,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "masterpiece, best quality, anime illustration, 1girl, upper body, portrait, detailed eyes, soft lighting"
+        "anime environment illustration, sunlit glass greenhouse, winding stone path, potted flowers, vines on slender metal frames, reflections in the glass, soft shadows, clear composition, crisp line art, detailed foliage, natural colors"
       ],
       "color": "#232",
       "bgcolor": "#353"
@@ -279,7 +300,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "worst quality, low quality, blurry, jpeg artifacts, bad anatomy, bad hands, extra digits, fewer digits"
+        "low quality, blurry, jpeg artifacts, text, watermark"
       ],
       "color": "#322",
       "bgcolor": "#533"
@@ -336,9 +357,9 @@
         55675678500,
         "fixed",
         24,
-        5.0,
-        "euler_ancestral",
-        "sgm_uniform",
+        4.0,
+        "euler",
+        "simple",
         1.0
       ]
     },

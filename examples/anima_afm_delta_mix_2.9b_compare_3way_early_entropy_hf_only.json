@@ -1,0 +1,2777 @@
+{
+  "last_node_id": 42,
+  "last_link_id": 74,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        110
+      ],
+      "size": [
+        400,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5,
+            11,
+            31
+          ]
+        }
+      ],
+      "title": "共通 MODEL | Anima Delta Mix 2.9B",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "Anima Delta Mix 2.9BV8.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        270
+      ],
+      "size": [
+        400,
+        120
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1,
+            2
+          ]
+        }
+      ],
+      "title": "共通 CLIP | 添付の設定を継承",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "stable_diffusion",
+        "default"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        450
+      ],
+      "size": [
+        400,
+        86
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            62,
+            64,
+            66
+          ]
+        }
+      ],
+      "title": "共通 VAE | 添付の設定を継承",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 20,
+      "type": "PrimitiveInt",
+      "pos": [
+        1220,
+        110
+      ],
+      "size": [
+        280,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            35,
+            45,
+            55
+          ]
+        }
+      ],
+      "title": "Seed | 3条件共通",
+      "properties": {
+        "Node name for S&R": "Seed",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        83029,
+        "fixed"
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 21,
+      "type": "PrimitiveInt",
+      "pos": [
+        1540,
+        110
+      ],
+      "size": [
+        280,
+        110
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            36,
+            46,
+            56
+          ]
+        }
+      ],
+      "title": "Steps | 3条件共通",
+      "properties": {
+        "Node name for S&R": "Steps | 3条件共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        24,
+        "fixed"
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 22,
+      "type": "PrimitiveFloat",
+      "pos": [
+        1220,
+        280
+      ],
+      "size": [
+        280,
+        92
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            37,
+            47,
+            57
+          ]
+        }
+      ],
+      "title": "CFG | 3条件共通",
+      "properties": {
+        "Node name for S&R": "CFG | 3条件共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        4
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 29,
+      "type": "PrimitiveFloat",
+      "pos": [
+        1540,
+        280
+      ],
+      "size": [
+        280,
+        92
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            40,
+            50,
+            60
+          ]
+        }
+      ],
+      "title": "Denoise | 3条件共通",
+      "properties": {
+        "Node name for S&R": "Denoise | 3条件共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        1
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 23,
+      "type": "PrimitiveInt",
+      "pos": [
+        1220,
+        590
+      ],
+      "size": [
+        280,
+        110
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            3,
+            9,
+            15,
+            22,
+            29
+          ]
+        }
+      ],
+      "title": "Width | LatentとAFMに共通",
+      "properties": {
+        "Node name for S&R": "Width | LatentとAFMに共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        768,
+        "fixed"
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 24,
+      "type": "PrimitiveInt",
+      "pos": [
+        1540,
+        590
+      ],
+      "size": [
+        280,
+        110
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            4,
+            10,
+            16,
+            23,
+            30
+          ]
+        }
+      ],
+      "title": "Height | LatentとAFMに共通",
+      "properties": {
+        "Node name for S&R": "Height | LatentとAFMに共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        1024,
+        "fixed"
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 25,
+      "type": "PrimitiveFloat",
+      "pos": [
+        2200,
+        110
+      ],
+      "size": [
+        280,
+        92
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            18,
+            25
+          ]
+        }
+      ],
+      "title": "後段 strength | ②③共通",
+      "properties": {
+        "Node name for S&R": "後段 strength | ②③共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        0.6
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 26,
+      "type": "PrimitiveFloat",
+      "pos": [
+        2200,
+        280
+      ],
+      "size": [
+        280,
+        92
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            19,
+            26
+          ]
+        }
+      ],
+      "title": "後段 cutoff | ②③共通",
+      "properties": {
+        "Node name for S&R": "後段 cutoff | ②③共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        0.5
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 27,
+      "type": "PrimitiveFloat",
+      "pos": [
+        1860,
+        440
+      ],
+      "size": [
+        280,
+        92
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            8,
+            14,
+            20,
+            27
+          ]
+        }
+      ],
+      "title": "切り替え位置 | ②③共通",
+      "properties": {
+        "Node name for S&R": "切り替え位置 | ②③共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        0.4
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 28,
+      "type": "PrimitiveFloat",
+      "pos": [
+        2200,
+        440
+      ],
+      "size": [
+        280,
+        92
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            21,
+            28
+          ]
+        }
+      ],
+      "title": "後段 end_percent | ②③共通",
+      "properties": {
+        "Node name for S&R": "後段 end_percent | ②③共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        1.0
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 30,
+      "type": "PrimitiveNode",
+      "pos": [
+        1220,
+        430
+      ],
+      "size": [
+        280,
+        110
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "COMBO",
+          "type": "COMBO",
+          "links": [
+            38,
+            48,
+            58
+          ],
+          "slot_index": 0,
+          "widget": {
+            "name": "sampler_name"
+          }
+        }
+      ],
+      "title": "Sampler | 3条件共通",
+      "properties": {
+        "Run widget replace on values": false
+      },
+      "widgets_values": [
+        "er_sde",
+        "fixed"
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 31,
+      "type": "PrimitiveNode",
+      "pos": [
+        1540,
+        430
+      ],
+      "size": [
+        280,
+        110
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "COMBO",
+          "type": "COMBO",
+          "links": [
+            39,
+            49,
+            59
+          ],
+          "slot_index": 0,
+          "widget": {
+            "name": "scheduler"
+          }
+        }
+      ],
+      "title": "Scheduler | 3条件共通",
+      "properties": {
+        "Run widget replace on values": false
+      },
+      "widgets_values": [
+        "simple",
+        "fixed"
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 35,
+      "type": "Note",
+      "pos": [
+        40,
+        600
+      ],
+      "size": [
+        400,
+        300
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使い方 | 前段entropyを比較",
+      "properties": {},
+      "widgets_values": [
+        "モデル・CLIP・VAEのファイル名を確認して実行します。\n3条件とも同じseed・初期LATENT・24 steps・er_sde/simpleを使います。\n左は通常生成、中央と右は前段のentropyだけが異なります。\n前段用と後段用のcutoffは右上で調整できます。"
+      ],
+      "color": "#3a382e",
+      "bgcolor": "#24231d"
+    },
+    {
+      "id": 36,
+      "type": "Note",
+      "pos": [
+        1860,
+        600
+      ],
+      "size": [
+        620,
+        300
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "前段で構図・後段で細部を調整",
+      "properties": {},
+      "widgets_values": [
+        "前段（0.00〜0.40）は curve / strength 0.15 / cutoff 0.30。\n②は前段 entropy off、③は前段 entropy 2.9B。\n後段（0.40〜1.00）は両方とも hf_only / strength 0.60 / cutoff 0.50 / entropy off。\n\n切り替え位置は前段の終了と後段の開始で共通です。区間の境界では後段が優先されます。\n後段の変化が弱ければ、後段 cutoff を 0.35 に下げて高周波帯を広げられます。"
+      ],
+      "color": "#3a382e",
+      "bgcolor": "#24231d"
+    },
+    {
+      "id": 37,
+      "type": "Note",
+      "pos": [
+        40,
+        1810
+      ],
+      "size": [
+        730,
+        420
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "3条件とも1回のサンプリング",
+      "properties": {},
+      "widgets_values": [
+        "① MODEL → KSampler\n② MODEL → 前段 AFM（entropy OFF）→ 後段 AFM（hf_only）→ KSampler\n③ MODEL → 前段 AFM（entropy 2.9B）→ 後段 AFM（hf_only）→ KSampler\n\n保存先  ComfyUI/output/AFM_compare_2.9B_early_entropy_hf_only/seed_<seed>/"
+      ],
+      "color": "#3a382e",
+      "bgcolor": "#24231d"
+    },
+    {
+      "id": 38,
+      "type": "Note",
+      "pos": [
+        1940,
+        2480
+      ],
+      "size": [
+        580,
+        470
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "比較画像の見方",
+      "properties": {},
+      "widgets_values": [
+        "左 ① 通常生成（AFMなし）\n中央 ② 前段entropy OFF＋後段hf_only\n右 ③ 前段entropy 2.9B＋後段hf_only\n\n各画像は白い8pxの区切りで横に連結されます。"
+      ],
+      "color": "#3a382e",
+      "bgcolor": "#24231d"
+    },
+    {
+      "id": 40,
+      "type": "PrimitiveFloat",
+      "pos": [
+        1860,
+        110
+      ],
+      "size": [
+        280,
+        92
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            6,
+            12
+          ]
+        }
+      ],
+      "title": "前段 strength | ②③共通",
+      "properties": {
+        "Node name for S&R": "前段 strength | ②③共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        0.15
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 41,
+      "type": "PrimitiveFloat",
+      "pos": [
+        1860,
+        280
+      ],
+      "size": [
+        280,
+        92
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            7,
+            13
+          ]
+        }
+      ],
+      "title": "前段 cutoff | ②③共通",
+      "properties": {
+        "Node name for S&R": "前段 cutoff | ②③共通",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        0.3
+      ],
+      "color": "#263c4a",
+      "bgcolor": "#1b2a34"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [
+        500,
+        110
+      ],
+      "size": [
+        640,
+        355
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            32,
+            42,
+            52
+          ]
+        }
+      ],
+      "title": "Positive prompt | 3条件共通",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "anime environment illustration, sunlit glass greenhouse, winding stone path, potted flowers, vines on slender metal frames, reflections in the glass, soft shadows, clear composition, crisp line art, detailed foliage, natural colors"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [
+        500,
+        530
+      ],
+      "size": [
+        640,
+        190
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            33,
+            43,
+            53
+          ]
+        }
+      ],
+      "title": "Negative prompt | 3条件共通",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "low quality, blurry, jpeg artifacts, text, watermark"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "EmptyLatentImage",
+      "pos": [
+        1220,
+        750
+      ],
+      "size": [
+        600,
+        150
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 3,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 4,
+          "widget": {
+            "name": "height"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            34,
+            44,
+            54
+          ]
+        }
+      ],
+      "title": "共通 Latent | 幅・高さは上の共通入力から",
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        768,
+        1024,
+        1
+      ]
+    },
+    {
+      "id": 39,
+      "type": "AnimaAFMModelPatchPresets",
+      "pos": [
+        860,
+        1050
+      ],
+      "size": [
+        360,
+        1120
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "link": 6,
+          "widget": {
+            "name": "strength"
+          }
+        },
+        {
+          "name": "cutoff",
+          "type": "FLOAT",
+          "link": 7,
+          "widget": {
+            "name": "cutoff"
+          }
+        },
+        {
+          "name": "end_percent",
+          "type": "FLOAT",
+          "link": 8,
+          "widget": {
+            "name": "end_percent"
+          }
+        },
+        {
+          "name": "image_width",
+          "type": "INT",
+          "link": 9,
+          "widget": {
+            "name": "image_width"
+          },
+          "shape": 7
+        },
+        {
+          "name": "image_height",
+          "type": "INT",
+          "link": 10,
+          "widget": {
+            "name": "image_height"
+          },
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "② 前段 AFM | entropy OFF",
+      "properties": {
+        "Node name for S&R": "AnimaAFMModelPatchPresets"
+      },
+      "widgets_values": [
+        "edit",
+        0.15,
+        0.3,
+        0.0,
+        0.4,
+        "curve",
+        "both",
+        "observe",
+        "off",
+        true,
+        true,
+        0.05,
+        "off",
+        "text",
+        "fallback",
+        1024,
+        4096,
+        "all",
+        "off",
+        "0",
+        false,
+        1,
+        "both_separate",
+        "",
+        3,
+        "all",
+        "",
+        "",
+        "early",
+        "explicit_pixels",
+        768,
+        1024,
+        0,
+        0,
+        16,
+        0.001
+      ],
+      "color": "#4b5966",
+      "bgcolor": "#303941"
+    },
+    {
+      "id": 42,
+      "type": "AnimaAFMModelPatchPresets",
+      "pos": [
+        2100,
+        1050
+      ],
+      "size": [
+        360,
+        1120
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "link": 12,
+          "widget": {
+            "name": "strength"
+          }
+        },
+        {
+          "name": "cutoff",
+          "type": "FLOAT",
+          "link": 13,
+          "widget": {
+            "name": "cutoff"
+          }
+        },
+        {
+          "name": "end_percent",
+          "type": "FLOAT",
+          "link": 14,
+          "widget": {
+            "name": "end_percent"
+          }
+        },
+        {
+          "name": "image_width",
+          "type": "INT",
+          "link": 15,
+          "widget": {
+            "name": "image_width"
+          },
+          "shape": 7
+        },
+        {
+          "name": "image_height",
+          "type": "INT",
+          "link": 16,
+          "widget": {
+            "name": "image_height"
+          },
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "title": "③ 前段 AFM | entropy 2.9B",
+      "properties": {
+        "Node name for S&R": "AnimaAFMModelPatchPresets"
+      },
+      "widgets_values": [
+        "edit",
+        0.15,
+        0.3,
+        0.0,
+        0.4,
+        "curve",
+        "both",
+        "observe",
+        "2.9B",
+        true,
+        true,
+        0.05,
+        "off",
+        "text",
+        "fallback",
+        1024,
+        4096,
+        "all",
+        "off",
+        "0",
+        false,
+        1,
+        "both_separate",
+        "",
+        3,
+        "all",
+        "",
+        "",
+        "early",
+        "explicit_pixels",
+        768,
+        1024,
+        0,
+        0,
+        16,
+        0.001
+      ],
+      "color": "#4b5966",
+      "bgcolor": "#303941"
+    },
+    {
+      "id": 13,
+      "type": "AnimaAFMModelPatchPresets",
+      "pos": [
+        1260,
+        1050
+      ],
+      "size": [
+        360,
+        1120
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 17
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "link": 18,
+          "widget": {
+            "name": "strength"
+          }
+        },
+        {
+          "name": "cutoff",
+          "type": "FLOAT",
+          "link": 19,
+          "widget": {
+            "name": "cutoff"
+          }
+        },
+        {
+          "name": "start_percent",
+          "type": "FLOAT",
+          "link": 20,
+          "widget": {
+            "name": "start_percent"
+          }
+        },
+        {
+          "name": "end_percent",
+          "type": "FLOAT",
+          "link": 21,
+          "widget": {
+            "name": "end_percent"
+          }
+        },
+        {
+          "name": "image_width",
+          "type": "INT",
+          "link": 22,
+          "widget": {
+            "name": "image_width"
+          },
+          "shape": 7
+        },
+        {
+          "name": "image_height",
+          "type": "INT",
+          "link": 23,
+          "widget": {
+            "name": "image_height"
+          },
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "title": "② 後段 AFM | hf_only・entropy OFF",
+      "properties": {
+        "Node name for S&R": "AnimaAFMModelPatchPresets"
+      },
+      "widgets_values": [
+        "edit",
+        0.6,
+        0.5,
+        0.4,
+        1.0,
+        "hf_only",
+        "both",
+        "observe",
+        "off",
+        true,
+        true,
+        0.05,
+        "off",
+        "text",
+        "fallback",
+        1024,
+        4096,
+        "all",
+        "off",
+        "0",
+        false,
+        1,
+        "both_separate",
+        "",
+        3,
+        "all",
+        "",
+        "",
+        "early",
+        "explicit_pixels",
+        768,
+        1024,
+        0,
+        0,
+        16,
+        0.001
+      ],
+      "color": "#2e5144",
+      "bgcolor": "#1d352d"
+    },
+    {
+      "id": 3,
+      "type": "AnimaAFMModelPatchPresets",
+      "pos": [
+        2500,
+        1050
+      ],
+      "size": [
+        360,
+        1120
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 24
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "link": 25,
+          "widget": {
+            "name": "strength"
+          }
+        },
+        {
+          "name": "cutoff",
+          "type": "FLOAT",
+          "link": 26,
+          "widget": {
+            "name": "cutoff"
+          }
+        },
+        {
+          "name": "start_percent",
+          "type": "FLOAT",
+          "link": 27,
+          "widget": {
+            "name": "start_percent"
+          }
+        },
+        {
+          "name": "end_percent",
+          "type": "FLOAT",
+          "link": 28,
+          "widget": {
+            "name": "end_percent"
+          }
+        },
+        {
+          "name": "image_width",
+          "type": "INT",
+          "link": 29,
+          "widget": {
+            "name": "image_width"
+          },
+          "shape": 7
+        },
+        {
+          "name": "image_height",
+          "type": "INT",
+          "link": 30,
+          "widget": {
+            "name": "image_height"
+          },
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            51
+          ]
+        }
+      ],
+      "title": "③ 後段 AFM | hf_only・entropy OFF",
+      "properties": {
+        "Node name for S&R": "AnimaAFMModelPatchPresets"
+      },
+      "widgets_values": [
+        "edit",
+        0.6,
+        0.5,
+        0.4,
+        1.0,
+        "hf_only",
+        "both",
+        "observe",
+        "off",
+        true,
+        true,
+        0.05,
+        "off",
+        "text",
+        "fallback",
+        1024,
+        4096,
+        "all",
+        "off",
+        "0",
+        false,
+        1,
+        "both_separate",
+        "",
+        3,
+        "all",
+        "",
+        "",
+        "early",
+        "explicit_pixels",
+        768,
+        1024,
+        0,
+        0,
+        16,
+        0.001
+      ],
+      "color": "#534365",
+      "bgcolor": "#342b42"
+    },
+    {
+      "id": 14,
+      "type": "KSampler",
+      "pos": [
+        40,
+        1110
+      ],
+      "size": [
+        340,
+        355
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 31
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 32
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 33
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 34
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 35,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": 36,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": 37,
+          "widget": {
+            "name": "cfg"
+          }
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "link": 38,
+          "widget": {
+            "name": "sampler_name"
+          }
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": 39,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": 40,
+          "widget": {
+            "name": "denoise"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            61
+          ]
+        }
+      ],
+      "title": "① 通常生成 | KSampler 1回・AFMなし",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        83029,
+        "fixed",
+        24,
+        4,
+        "er_sde",
+        "simple",
+        1
+      ],
+      "color": "#2f4257",
+      "bgcolor": "#202d3d"
+    },
+    {
+      "id": 17,
+      "type": "KSampler",
+      "pos": [
+        1660,
+        1050
+      ],
+      "size": [
+        340,
+        355
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 41
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 42
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 43
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 44
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 45,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": 46,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": 47,
+          "widget": {
+            "name": "cfg"
+          }
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "link": 48,
+          "widget": {
+            "name": "sampler_name"
+          }
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": 49,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": 50,
+          "widget": {
+            "name": "denoise"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            63
+          ]
+        }
+      ],
+      "title": "② 前段 entropy OFF | KSampler 1回",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        83029,
+        "fixed",
+        24,
+        4,
+        "er_sde",
+        "simple",
+        1
+      ],
+      "color": "#2e5144",
+      "bgcolor": "#1d352d"
+    },
+    {
+      "id": 9,
+      "type": "KSampler",
+      "pos": [
+        2900,
+        1050
+      ],
+      "size": [
+        340,
+        355
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 51
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 52
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 53
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 54
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 55,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": 56,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": 57,
+          "widget": {
+            "name": "cfg"
+          }
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "link": 58,
+          "widget": {
+            "name": "sampler_name"
+          }
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": 59,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": 60,
+          "widget": {
+            "name": "denoise"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            65
+          ]
+        }
+      ],
+      "title": "③ 前段 entropy 2.9B | KSampler 1回",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        83029,
+        "fixed",
+        24,
+        4,
+        "er_sde",
+        "simple",
+        1
+      ],
+      "color": "#534365",
+      "bgcolor": "#342b42"
+    },
+    {
+      "id": 15,
+      "type": "VAEDecode",
+      "pos": [
+        40,
+        1550
+      ],
+      "size": [
+        340,
+        100
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 61
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 62
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            67,
+            69
+          ]
+        }
+      ],
+      "title": "① 通常生成 | Decode",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "color": "#2f4257",
+      "bgcolor": "#202d3d"
+    },
+    {
+      "id": 18,
+      "type": "VAEDecode",
+      "pos": [
+        1660,
+        1510
+      ],
+      "size": [
+        340,
+        100
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 63
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 64
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            68,
+            70
+          ]
+        }
+      ],
+      "title": "② 前段 entropy OFF | Decode",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "color": "#2e5144",
+      "bgcolor": "#1d352d"
+    },
+    {
+      "id": 10,
+      "type": "VAEDecode",
+      "pos": [
+        2900,
+        1510
+      ],
+      "size": [
+        340,
+        100
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 65
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 66
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            71,
+            73
+          ]
+        }
+      ],
+      "title": "③ 前段 entropy 2.9B | Decode",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "color": "#534365",
+      "bgcolor": "#342b42"
+    },
+    {
+      "id": 16,
+      "type": "SaveImage",
+      "pos": [
+        430,
+        1110
+      ],
+      "size": [
+        340,
+        610
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 67
+        }
+      ],
+      "outputs": [],
+      "title": "① 通常生成 | 個別PNG保存",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "AFM_compare_2.9B_early_entropy_hf_only/seed_%Seed.value%/01_normal"
+      ],
+      "color": "#2f4257",
+      "bgcolor": "#202d3d"
+    },
+    {
+      "id": 19,
+      "type": "SaveImage",
+      "pos": [
+        1660,
+        1690
+      ],
+      "size": [
+        340,
+        490
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 68
+        }
+      ],
+      "outputs": [],
+      "title": "② 前段 entropy OFF | 個別PNG保存",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "AFM_compare_2.9B_early_entropy_hf_only/seed_%Seed.value%/02_early_entropy_off"
+      ],
+      "color": "#2e5144",
+      "bgcolor": "#1d352d"
+    },
+    {
+      "id": 32,
+      "type": "ImageStitch",
+      "pos": [
+        40,
+        2480
+      ],
+      "size": [
+        380,
+        220
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 69
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 70,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            72
+          ]
+        }
+      ],
+      "title": "横結合 1 | ①通常 → ②前段entropy OFF",
+      "properties": {
+        "Node name for S&R": "ImageStitch",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "right",
+        false,
+        8,
+        "white"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [
+        2900,
+        1690
+      ],
+      "size": [
+        340,
+        490
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 71
+        }
+      ],
+      "outputs": [],
+      "title": "③ 前段 entropy 2.9B | 個別PNG保存",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "AFM_compare_2.9B_early_entropy_hf_only/seed_%Seed.value%/03_early_entropy_2.9B"
+      ],
+      "color": "#534365",
+      "bgcolor": "#342b42"
+    },
+    {
+      "id": 33,
+      "type": "ImageStitch",
+      "pos": [
+        460,
+        2480
+      ],
+      "size": [
+        380,
+        220
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 72
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 73,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            74
+          ]
+        }
+      ],
+      "title": "横結合 2 | ①＋② → ③前段entropy ON",
+      "properties": {
+        "Node name for S&R": "ImageStitch",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "right",
+        false,
+        8,
+        "white"
+      ]
+    },
+    {
+      "id": 34,
+      "type": "SaveImage",
+      "pos": [
+        900,
+        2480
+      ],
+      "size": [
+        1000,
+        470
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 74
+        }
+      ],
+      "outputs": [],
+      "title": "比較PNG | 通常 / 前段entropy OFF / 前段entropy ON",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "AFM_compare_2.9B_early_entropy_hf_only/seed_%Seed.value%/04_compare_left-normal_mid-early-off_right-early-entropy"
+      ],
+      "color": "#3a4b56",
+      "bgcolor": "#25323a"
+    }
+  ],
+  "links": [
+    [
+      1,
+      4,
+      0,
+      7,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      4,
+      0,
+      8,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      23,
+      0,
+      6,
+      0,
+      "INT"
+    ],
+    [
+      4,
+      24,
+      0,
+      6,
+      1,
+      "INT"
+    ],
+    [
+      5,
+      2,
+      0,
+      39,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      40,
+      0,
+      39,
+      1,
+      "FLOAT"
+    ],
+    [
+      7,
+      41,
+      0,
+      39,
+      2,
+      "FLOAT"
+    ],
+    [
+      8,
+      27,
+      0,
+      39,
+      3,
+      "FLOAT"
+    ],
+    [
+      9,
+      23,
+      0,
+      39,
+      4,
+      "INT"
+    ],
+    [
+      10,
+      24,
+      0,
+      39,
+      5,
+      "INT"
+    ],
+    [
+      11,
+      2,
+      0,
+      42,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      40,
+      0,
+      42,
+      1,
+      "FLOAT"
+    ],
+    [
+      13,
+      41,
+      0,
+      42,
+      2,
+      "FLOAT"
+    ],
+    [
+      14,
+      27,
+      0,
+      42,
+      3,
+      "FLOAT"
+    ],
+    [
+      15,
+      23,
+      0,
+      42,
+      4,
+      "INT"
+    ],
+    [
+      16,
+      24,
+      0,
+      42,
+      5,
+      "INT"
+    ],
+    [
+      17,
+      39,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      18,
+      25,
+      0,
+      13,
+      1,
+      "FLOAT"
+    ],
+    [
+      19,
+      26,
+      0,
+      13,
+      2,
+      "FLOAT"
+    ],
+    [
+      20,
+      27,
+      0,
+      13,
+      3,
+      "FLOAT"
+    ],
+    [
+      21,
+      28,
+      0,
+      13,
+      4,
+      "FLOAT"
+    ],
+    [
+      22,
+      23,
+      0,
+      13,
+      5,
+      "INT"
+    ],
+    [
+      23,
+      24,
+      0,
+      13,
+      6,
+      "INT"
+    ],
+    [
+      24,
+      42,
+      0,
+      3,
+      0,
+      "MODEL"
+    ],
+    [
+      25,
+      25,
+      0,
+      3,
+      1,
+      "FLOAT"
+    ],
+    [
+      26,
+      26,
+      0,
+      3,
+      2,
+      "FLOAT"
+    ],
+    [
+      27,
+      27,
+      0,
+      3,
+      3,
+      "FLOAT"
+    ],
+    [
+      28,
+      28,
+      0,
+      3,
+      4,
+      "FLOAT"
+    ],
+    [
+      29,
+      23,
+      0,
+      3,
+      5,
+      "INT"
+    ],
+    [
+      30,
+      24,
+      0,
+      3,
+      6,
+      "INT"
+    ],
+    [
+      31,
+      2,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      32,
+      7,
+      0,
+      14,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      33,
+      8,
+      0,
+      14,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      34,
+      6,
+      0,
+      14,
+      3,
+      "LATENT"
+    ],
+    [
+      35,
+      20,
+      0,
+      14,
+      4,
+      "INT"
+    ],
+    [
+      36,
+      21,
+      0,
+      14,
+      5,
+      "INT"
+    ],
+    [
+      37,
+      22,
+      0,
+      14,
+      6,
+      "FLOAT"
+    ],
+    [
+      38,
+      30,
+      0,
+      14,
+      7,
+      "COMBO"
+    ],
+    [
+      39,
+      31,
+      0,
+      14,
+      8,
+      "COMBO"
+    ],
+    [
+      40,
+      29,
+      0,
+      14,
+      9,
+      "FLOAT"
+    ],
+    [
+      41,
+      13,
+      0,
+      17,
+      0,
+      "MODEL"
+    ],
+    [
+      42,
+      7,
+      0,
+      17,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      43,
+      8,
+      0,
+      17,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      44,
+      6,
+      0,
+      17,
+      3,
+      "LATENT"
+    ],
+    [
+      45,
+      20,
+      0,
+      17,
+      4,
+      "INT"
+    ],
+    [
+      46,
+      21,
+      0,
+      17,
+      5,
+      "INT"
+    ],
+    [
+      47,
+      22,
+      0,
+      17,
+      6,
+      "FLOAT"
+    ],
+    [
+      48,
+      30,
+      0,
+      17,
+      7,
+      "COMBO"
+    ],
+    [
+      49,
+      31,
+      0,
+      17,
+      8,
+      "COMBO"
+    ],
+    [
+      50,
+      29,
+      0,
+      17,
+      9,
+      "FLOAT"
+    ],
+    [
+      51,
+      3,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      52,
+      7,
+      0,
+      9,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      53,
+      8,
+      0,
+      9,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      54,
+      6,
+      0,
+      9,
+      3,
+      "LATENT"
+    ],
+    [
+      55,
+      20,
+      0,
+      9,
+      4,
+      "INT"
+    ],
+    [
+      56,
+      21,
+      0,
+      9,
+      5,
+      "INT"
+    ],
+    [
+      57,
+      22,
+      0,
+      9,
+      6,
+      "FLOAT"
+    ],
+    [
+      58,
+      30,
+      0,
+      9,
+      7,
+      "COMBO"
+    ],
+    [
+      59,
+      31,
+      0,
+      9,
+      8,
+      "COMBO"
+    ],
+    [
+      60,
+      29,
+      0,
+      9,
+      9,
+      "FLOAT"
+    ],
+    [
+      61,
+      14,
+      0,
+      15,
+      0,
+      "LATENT"
+    ],
+    [
+      62,
+      5,
+      0,
+      15,
+      1,
+      "VAE"
+    ],
+    [
+      63,
+      17,
+      0,
+      18,
+      0,
+      "LATENT"
+    ],
+    [
+      64,
+      5,
+      0,
+      18,
+      1,
+      "VAE"
+    ],
+    [
+      65,
+      9,
+      0,
+      10,
+      0,
+      "LATENT"
+    ],
+    [
+      66,
+      5,
+      0,
+      10,
+      1,
+      "VAE"
+    ],
+    [
+      67,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      68,
+      18,
+      0,
+      19,
+      0,
+      "IMAGE"
+    ],
+    [
+      69,
+      15,
+      0,
+      32,
+      0,
+      "IMAGE"
+    ],
+    [
+      70,
+      18,
+      0,
+      32,
+      1,
+      "IMAGE"
+    ],
+    [
+      71,
+      10,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      72,
+      32,
+      0,
+      33,
+      0,
+      "IMAGE"
+    ],
+    [
+      73,
+      10,
+      0,
+      33,
+      1,
+      "IMAGE"
+    ],
+    [
+      74,
+      33,
+      0,
+      34,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "共通 1 | モデル・プロンプト",
+      "bounding": [
+        0,
+        30,
+        1170,
+        920
+      ],
+      "color": "#4a6577",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "共通 2 | seed・サンプラー・画像サイズ",
+      "bounding": [
+        1180,
+        30,
+        660,
+        920
+      ],
+      "color": "#4a6577",
+      "font_size": 25,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "共通 3 | 前段・後段AFM設定",
+      "bounding": [
+        1850,
+        30,
+        690,
+        920
+      ],
+      "color": "#6b637d",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "① 通常生成 | KSampler 1回・AFMなし",
+      "bounding": [
+        0,
+        1010,
+        810,
+        1290
+      ],
+      "color": "#4d6785",
+      "font_size": 28,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "② 直列AFM | 前段entropy OFF",
+      "bounding": [
+        840,
+        1010,
+        1210,
+        1290
+      ],
+      "color": "#4e7864",
+      "font_size": 28,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "③ 直列AFM | 前段entropy 2.9B",
+      "bounding": [
+        2080,
+        1010,
+        1210,
+        1290
+      ],
+      "color": "#7965a3",
+      "font_size": 28,
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "比較画像 | 左から通常・前段entropy OFF・前段entropy ON",
+      "bounding": [
+        0,
+        2380,
+        2540,
+        620
+      ],
+      "color": "#617988",
+      "font_size": 28,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.43,
+      "offset": [
+        60,
+        55
+      ]
+    },
+    "afm_comparison": {
+      "source_workflow": "anima_afm_delta_mix_2.9b_compare_3way_chained.json",
+      "repository": "https://github.com/Shiba-2-shiba/AFM-for-anima-experimental",
+      "created_date_jst": "2026-12-01",
+      "comparison_order": [
+        "01_normal",
+        "02_early_entropy_off",
+        "03_early_entropy_2.9B"
+      ],
+      "single_sampler_per_branch": true,
+      "overlap_precedence": "downstream",
+      "early_afm": {
+        "strength": 0.15,
+        "cutoff": 0.3,
+        "schedule": "curve",
+        "start_percent": 0.0,
+        "end_percent": 0.4,
+        "entropy_presets": {
+          "02_early_entropy_off": "off",
+          "03_early_entropy_2.9B": "2.9B"
+        }
+      },
+      "late_afm": {
+        "strength": 0.6,
+        "cutoff": 0.5,
+        "schedule": "hf_only",
+        "start_percent": 0.4,
+        "end_percent": 1.0,
+        "entropy_preset": "off"
+      },
+      "individual_image_size": [
+        768,
+        1024
+      ],
+      "comparison_image_size": [
+        2320,
+        1024
+      ],
+      "requires_custom_nodes": [
+        "AFM-for-anima-experimental"
+      ],
+      "gpu_inference_verified": false
+    }
+  },
+  "version": 0.4
+}

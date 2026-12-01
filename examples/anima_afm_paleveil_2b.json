@@ -239,7 +239,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "1girl, adult woman, round face, youthful face, bright eyes, huge breasts, round breasts, forward-projecting bust, high-set bust, clothing-supported bust, slim build, narrow waist, black hair, straight hair, smile, looking at viewer, looking back, leaning, standing, bare legs, thighs, cleavage, towel wrap, opaque fabric, night, moonlight, steam, onsen, bath, stone lantern, paper lantern, lantern light, bamboo, anime style, clean lineart, cel shading\nA night illustration lit by lanterns shows an adult Japanese woman standing shin-deep in a stone onsen tub, her white bath wrap tied at one shoulder, turning to look over her shoulder at the viewer through a veil of rising steam with a warm, slow-burning smile. In the midground the stone rim and a bamboo spout glow under lantern light.\nmasterpiece, best quality"
+        "anime environment illustration, sunlit glass greenhouse, winding stone path, potted flowers, vines on slender metal frames, reflections in the glass, soft shadows, clear composition, crisp line art, detailed foliage, natural colors"
       ],
       "color": "#232",
       "bgcolor": "#353",
@@ -279,7 +279,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia"
+        "low quality, blurry, jpeg artifacts, text, watermark"
       ],
       "color": "#322",
       "bgcolor": "#533",

@@ -4,11 +4,9 @@
 
 重要なのは、このリポジトリが元論文そのものの実装ではなく、AFMの考え方をAnima向けに移植・実験している点です。元論文は主に Stable Diffusion の U-Net 内クロスアテンションを対象にしていますが、このノードは Anima/Cosmos 系の DiT で観測できるクロスアテンション呼び出しを対象にします。
 
-![AFM comparison overview](assets/afm_compare_overview.png)
-
 ## 元になった技術
 
-元になっている論文は、Seunghun Oh と Unsang Park による `Attention Frequency Modulation: Training-Free Spectral Modulation of Diffusion Cross-Attention` です。手元のPDFは [2603.28114v1.pdf](../2603.28114v1.pdf) で、arXiv ID は `2603.28114v1`、日付は 2026年3月30日です。
+元になっている論文は、Seunghun Oh と Unsang Park による `Attention Frequency Modulation: Training-Free Spectral Modulation of Diffusion Cross-Attention`（2026年3月30日）です。 [arXiv 論文](https://arxiv.org/abs/2603.28114v1)
 
 この論文の主張を初心者向けに言い換えると、次のようになります。
 
@@ -111,7 +109,7 @@ Anima の対象パスでは、この logits はおおむね次のような形に
 
 ## 比較画像
 
-今回の比較は、同じAPIワークフロー `AFM-APIワークフロー.json` を元に、ComfyUI API から生成しました。元ワークフローで指定されていた `anima-base-v1.0.safetensors` はこの環境に無かったため、利用可能だった `capanima_base1.safetensors` に差し替えています。
+以下の正方形・非正方形の画像は、2026年6月時点の比較例です。APIワークフローを使い、モデルには当時の検証環境にあった `capanima_base1.safetensors` を指定しました。現行版の実機検証の範囲は、検証計画を参照してください。 [API形式の例](../AFM-APIワークフロー.json) · [実機検証計画](hardware-validation-plan-ja.md)
 
 共通設定:
 
@@ -278,11 +276,11 @@ AFMはサンプリング中のアテンション計算に入るため、通常�
 
 また、非正方形解像度では `spatial_shape_mode=explicit_pixels` を使い、`image_width` と `image_height` を生成解像度に合わせるのが現時点で一番安全な使い方です。たとえば `1024 x 576` なら、内部query長 `2304` を `36 x 64` として扱います。
 
-`auto` は安全側に倒してあり、runtime metadataやblock入力から信頼できる形状候補が取れない場合は従来の正方形推定へ戻ります。候補が複数あり、互いに違う `height x width` を示す場合も `spatial_shape_ambiguous` としてフォールバックします。実機確認では、現在のAnima API実行時に16:9のshape候補は出ず、`1024 x 576` が `48 x 48` の `square_legacy` として扱われました。そのため、非正方形では `auto` ではなく `explicit_pixels` を使うのが正解です。
+現在の `auto` は、信頼できる実行時のグリッド寸法が取れない場合に元の attention へ戻ります。寸法候補が食い違う場合は `spatial_shape_ambiguous` が記録されます。画像の幅と高さが分かっている場合は `explicit_pixels` を選び、LATENT の生成寸法と合わせてください。 `square_only` は正方形だと確認できるグリッド向けです。
 
 なお、元論文の数式自体は `H x W` の潜在空間グリッドとして定義されており、理論上は `H = W` に限定していません。一方で、論文中の実験設定は `512 x 512` の正方形画像で、16:9のような非正方形解像度を明示的に検証した記述はありません。つまり、非正方形対応はAFMの考え方をAnima向けに拡張した、このリポジトリ側の実験機能として見るのが正確です。
 
-現在のAPI検証では、`1024 x 576`、`576 x 1024`、`896 x 672` の3ケースで `spatial_shape_source=explicit_pixels_downscale` が記録され、対象cross-attentionで空間形状不一致によるフォールバックは出ていません。ただし動画や複数フレームの `time x height x width` レイアウトはまだ対象外です。
+上の比較では、`1024 x 576`、`576 x 1024`、`896 x 672` の3ケースの明示寸法を使いました。現在の対応範囲は静止画のグリッドです。
 
 比較や検証では、次の順番がおすすめです。
 

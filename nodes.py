@@ -65,7 +65,14 @@ class AnimaAFMModelPatch(io.ComfyNode):
                 io.Model.Input("model"),
                 io.Combo.Input("mode", options=AFM_MODES, default="edit"),
                 io.Float.Input("strength", default=0.2, min=-1.0, max=2.0, step=0.01),
-                io.Float.Input("cutoff", default=0.25, min=0.01, max=0.95, step=0.01),
+                io.Float.Input(
+                    "cutoff", display_name="Frequency Cutoff", default=0.25, min=0.01, max=0.95, step=0.01,
+                    tooltip=(
+                        "Sets the boundary between low (coarse) and high (fine) spatial frequencies in attention. "
+                        "Lower values widen the high-frequency band. Higher values widen the low-frequency band. "
+                        "The curve schedule weights the low band more early and the high band more late."
+                    ),
+                ),
                 io.Float.Input("start_percent", default=0.0, min=0.0, max=1.0, step=0.01),
                 io.Float.Input("end_percent", default=1.0, min=0.0, max=1.0, step=0.01),
                 io.Combo.Input("schedule", options=SCHEDULES, default="curve"),

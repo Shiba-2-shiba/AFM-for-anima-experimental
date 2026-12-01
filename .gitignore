@@ -1,3 +1,13 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Generated runs and analysis output
+/logs/
+/out/
+/output/
+/docs/04_compare_*.png
+
+# Local comparison drafts superseded by the one-sampler examples
+/examples/anima_afm_delta_mix_2.9b_compare_3way.json
+/examples/anima_afm_delta_mix_2.9b_compare_3way_two_stage.json

@@ -395,7 +395,7 @@
           ]
         }
       ],
-      "title": "AFM cutoff | ②③共通",
+      "title": "AFM cutoff | 周波数帯の境界",
       "properties": {
         "Node name for S&R": "AFM cutoff | ②③共通",
         "cnr_id": "comfy-core"
@@ -603,7 +603,7 @@
       "title": "AFM chain の比較条件",
       "properties": {},
       "widgets_values": [
-        "前段AFM（②③共通）：strength 0.15 / entropy off / start 0.00 / end 0.40。\n後段AFM（②③共通）：strength 0.60 / cutoff 0.25 / start 0.40 / end 1.00。\n②後段：entropy off。\n③後段：entropy 2.9B（beta=2, gamma=0）。\n\n全AFM：schedule=curve / branch_mode=both / scope_mode=all / explicit_pixels。\nMODELを直列接続し、LATENTは分割しません。"
+        "前段AFM（②③共通）：strength 0.15 / entropy off / start 0.00 / end 0.40。\n後段AFM（②③共通）：strength 0.60 / start 0.40 / end 1.00。\n②後段：entropy off。\n③後段：entropy 2.9B（beta=2, gamma=0）。\n\ncutoff（既定値 0.25）は前段と後段で共通です。\n下げると高周波側の帯域が広がり、上げると低周波側の帯域が広がります。\ncurve は生成前半で低周波側、後半で高周波側に重点を置きます。\n\n全AFM：schedule=curve / branch_mode=both / scope_mode=all / explicit_pixels。\nMODELを直列接続し、LATENTは分割しません。"
       ],
       "color": "#3a382e",
       "bgcolor": "#24231d"
@@ -693,7 +693,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "1girl, adult woman, round face, youthful face, bright eyes, huge breasts, round breasts, forward-projecting bust, high-set bust, clothing-supported bust, slim build, narrow waist, black hair, straight hair, smile, looking at viewer, looking back, leaning, standing, bare legs, thighs, cleavage, towel wrap, opaque fabric, night, moonlight, steam, onsen, bath, stone lantern, paper lantern, lantern light, bamboo, anime style, clean lineart, cel shading\nA night illustration lit by lanterns shows an adult Japanese woman standing shin-deep in a stone onsen tub, her white bath wrap tied at one shoulder, turning to look over her shoulder at the viewer through a veil of rising steam with a warm, slow-burning smile. In the midground the stone rim and a bamboo spout glow under lantern light.\nmasterpiece, best quality"
+        "anime environment illustration, sunlit glass greenhouse, winding stone path, potted flowers, vines on slender metal frames, reflections in the glass, soft shadows, clear composition, crisp line art, detailed foliage, natural colors"
       ]
     },
     {
@@ -733,7 +733,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia"
+        "low quality, blurry, jpeg artifacts, text, watermark"
       ]
     },
     {
@@ -2471,7 +2471,7 @@
       ]
     },
     "afm_comparison": {
-      "source_workflow": "anima_afm_delta_mix_2.9b_compare_3way.json",
+      "source_workflow": "anima_afm_delta_mix_2.9b.json",
       "repository": "https://github.com/Shiba-2-shiba/AFM-for-anima-experimental",
       "created_date_jst": "2026-12-01",
       "comparison_order": [
