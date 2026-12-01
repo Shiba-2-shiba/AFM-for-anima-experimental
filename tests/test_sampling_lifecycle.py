@@ -154,10 +154,13 @@ class SamplingLifecycleTests(unittest.TestCase):
             return []
         return [json.loads(line) for line in self.log_path.read_text().splitlines() if line.strip()]
 
-    def evaluate(self, guider, *, branch=0, calls=1):
+    def evaluate(self, guider, *, branch=0, calls=1, sample_sigmas=None, step=0, sigma=None):
         # inner_sample and BaseModel copy options while preserving callables.
         options = copy_options(guider.model_options)["transformer_options"]
-        options.update(sample_sigmas=torch.tensor([1.0, 0.0]), sigmas=torch.tensor([1.0]), cond_or_uncond=[branch], afm_spatial_shape=(2, 2))
+        if sample_sigmas is None:
+            sample_sigmas = torch.tensor([1.0, 0.0])
+        sigmas = sample_sigmas[step:step + 1] if sigma is None else torch.tensor([sigma])
+        options.update(sample_sigmas=sample_sigmas, sigmas=sigmas, cond_or_uncond=[branch], afm_spatial_shape=(2, 2))
         override = options["optimized_attention_override"]
         wrappers = options.get("wrappers", {}).get("apply_model", {})
 
@@ -169,7 +172,7 @@ class SamplingLifecycleTests(unittest.TestCase):
             return output
 
         output = WrapperExecutor.new_class_executor(body, object(), [item for group in wrappers.values() for item in group]).execute(
-            self.q, torch.tensor([1.0]), None, self.k, None, options)
+            self.q, sigmas, None, self.k, None, options)
         return override, output
 
     def test_node_registers_supported_outer_and_apply_wrappers(self):
@@ -179,6 +182,95 @@ class SamplingLifecycleTests(unittest.TestCase):
         self.assertIn("apply_model", patched.wrappers)
         self.assertEqual(original.wrappers, {})
         self.assertNotIn("optimized_attention_override", original.model_options["transformer_options"])
+
+    def test_chained_nodes_use_last_active_window_on_the_full_sampler_schedule(self):
+        sample_sigmas = torch.tensor([1.0, 0.8, 0.6, 0.4, 0.2, 0.1, 0.0])
+
+        def sample(model, steps):
+            guider = FakeGuider(model)
+            return guider.run(lambda: [
+                self.evaluate(guider, sample_sigmas=sample_sigmas, step=step)[1]
+                for step in steps
+            ])
+
+        early_settings = dict(mode="edit", schedule="curve", strength=0.15, end_percent=0.6,
+                              debug_level="off", entropy_preset="off")
+        late_settings = dict(mode="edit", schedule="curve", strength=0.60, start_percent=0.4,
+                             debug_level="off", entropy_preset="2.9B")
+        node_type = self.nodes.AnimaAFMModelPatchPresets
+        early = self.make_patch(node_type=node_type, **early_settings)
+        late = self.make_patch(node_type=node_type, **late_settings)
+        chained = self.make_patch(early, node_type=node_type, **late_settings)
+        sibling = self.make_patch(early, node_type=node_type, **dict(late_settings, mode="off"))
+
+        for group in chained.wrappers.values():
+            self.assertEqual(sum(len(wrappers) for wrappers in group.values()), 1)
+        self.assertEqual(len(chained.model_options["transformer_options"]["patches"]["post_input"]), 1)
+
+        outputs = sample(chained, range(6))
+        early_only = sample(early, range(4))
+        late_only = sample(late, range(2, 6))
+        torch.testing.assert_close(outputs[0], early_only[0])
+        torch.testing.assert_close(outputs[1], early_only[1])
+        self.assertFalse(torch.allclose(early_only[2], late_only[0]))
+        for actual, expected in zip(outputs[2:], late_only):
+            torch.testing.assert_close(actual, expected)
+        torch.testing.assert_close(sample(sibling, [2])[0], reference_attention(self.q, self.k, self.v, 1))
+        torch.testing.assert_close(sample(early, [2])[0], early_only[2])
+
+    def test_chained_nodes_pass_through_between_windows_and_finalize_each_stage(self):
+        first = self.make_patch(end_percent=0.2)
+        guider = FakeGuider(self.make_patch(first, start_percent=0.8))
+        sample_sigmas = torch.tensor([1.0, 0.5, 0.1, 0.0])
+        original_options = guider.model_options
+
+        def sample():
+            for step in range(3):
+                _, output = self.evaluate(guider, sample_sigmas=sample_sigmas, step=step)
+                torch.testing.assert_close(output, reference_attention(self.q, self.k, self.v, 1))
+
+        guider.run(sample)
+        self.assertIs(guider.model_options, original_options)
+        summaries = [row for row in self.records() if row["record_type"] == "run_final_summary"]
+        self.assertEqual([list(row["steps"]) for row in summaries], [["0"], ["2"]])
+        self.assertEqual([row["observed"] for row in summaries], [1, 1])
+        self.assertEqual([row["sampling_status"] for row in summaries], ["completed", "completed"])
+        self.assertEqual(len({row["run_id"] for row in summaries}), 2)
+
+    def test_chain_rejects_unrelated_attention_override(self):
+        model = FakeModelPatcher()
+        model.model_options["transformer_options"]["optimized_attention_override"] = reference_attention
+        with self.assertRaisesRegex(ValueError, "existing optimized_attention_override"):
+            self.make_patch(model)
+
+    def test_chained_nodes_report_unresolved_progress_and_respect_strict_mode(self):
+        for fail_mode in ("raise", "fallback"):
+            with self.subTest(fail_mode=fail_mode):
+                first = self.make_patch(fail_mode=fail_mode)
+                guider = FakeGuider(self.make_patch(first, fail_mode="fallback"))
+                original_options = guider.model_options
+
+                def sample():
+                    return self.evaluate(guider, sigma=0.37)[1]
+
+                if fail_mode == "raise":
+                    with self.assertRaisesRegex(RuntimeError, "missing_sigmas"):
+                        guider.run(sample)
+                else:
+                    with self.assertLogs(f"{PACKAGE}.sampling_lifecycle", level="WARNING") as logs:
+                        torch.testing.assert_close(guider.run(sample), reference_attention(self.q, self.k, self.v, 1))
+                    self.assertTrue(any("missing_sigmas" in line for line in logs.output))
+                self.assertIs(guider.model_options, original_options)
+
+    def test_chained_attention_requires_apply_model_boundary(self):
+        guider = FakeGuider(self.make_patch(self.make_patch()))
+
+        def sample():
+            attention = guider.model_options["transformer_options"]["optimized_attention_override"]
+            attention(reference_attention, self.q, self.k, self.v, 1)
+
+        with self.assertRaisesRegex(RuntimeError, "APPLY_MODEL"):
+            guider.run(sample)
 
     def test_reused_patch_gets_fresh_state_and_complete_single_step_logs(self):
         patched = self.make_patch()

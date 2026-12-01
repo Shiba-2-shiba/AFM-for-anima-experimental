@@ -12,17 +12,58 @@ import logging
 import sys
 from uuid import uuid4
 
-from .anima_afm import AFMConfig, AnimaAFMAttentionOverride
+from .anima_afm import AFMConfig, AnimaAFMAttentionOverride, progress_from_sigmas
 
 
 LOGGER = logging.getLogger(__name__)
 WRAPPER_KEY = "anima_afm_sampling_lifecycle"
+CONFIGS_KEY = "_anima_afm_configs"
+
+
+class AnimaAFMAttentionChain:
+    def __init__(self, overrides: tuple[AnimaAFMAttentionOverride, ...]):
+        self.overrides = overrides
+        self._active_override: AnimaAFMAttentionOverride | None = None
+        self._in_model_evaluation = False
+        self._warned_missing_progress = False
+
+    def _select_override(self, options) -> AnimaAFMAttentionOverride | None:
+        progress = progress_from_sigmas(options)
+        if progress is None:
+            message = "[AnimaAFM] missing_sigmas: cannot match the current sigma to the sampler schedule."
+            if any(override.config.fail_mode == "raise" for override in self.overrides):
+                raise RuntimeError(message)
+            if not self._warned_missing_progress:
+                LOGGER.warning("%s Using original attention for unmatched evaluations.", message)
+                self._warned_missing_progress = True
+            return None
+        return next(
+            (override for override in reversed(self.overrides)
+             if override.config.start_percent <= progress.progress <= override.config.end_percent),
+            None,
+        )
+
+    def apply_model(self, options, executor, args, kwargs):
+        selected = self._select_override(options)
+        for override in self.overrides:
+            override.begin_model_evaluation()
+        previous = self._in_model_evaluation, self._active_override
+        self._in_model_evaluation = True
+        self._active_override = selected
+        try:
+            return executor(*args, **kwargs)
+        finally:
+            self._in_model_evaluation, self._active_override = previous
+
+    def __call__(self, original_func, *args, **kwargs):
+        if not self._in_model_evaluation:
+            raise RuntimeError("Unsupported Anima AFM sampling path: chained attention ran outside APPLY_MODEL.")
+        if self._active_override is None:
+            return original_func(*args, **kwargs)
+        return self._active_override(original_func, *args, **kwargs)
 
 
 class AnimaAFMSamplingLifecycle:
-    def __init__(self, config: AFMConfig):
-        self.config = config
-
     def attention_outside_sampling(self, *args, **kwargs):
         raise RuntimeError(
             "Unsupported Anima AFM sampling path: attention ran without the "
@@ -44,46 +85,62 @@ class AnimaAFMSamplingLifecycle:
         ):
             raise RuntimeError("Unsupported Anima AFM sampling path: parallel multi-GPU evaluation.")
 
-        override = AnimaAFMAttentionOverride(self.config)
-        override.run_id = f"afm-{uuid4().hex}"
-        override.managed_lifecycle = True
-        override.sampling_status = "running"
+        overrides = tuple(AnimaAFMAttentionOverride(config) for config in previous_options[CONFIGS_KEY])
+        for override in overrides:
+            override.run_id = f"afm-{uuid4().hex}"
+            override.managed_lifecycle = True
+            override.sampling_status = "running"
+        attention = overrides[0] if len(overrides) == 1 else AnimaAFMAttentionChain(overrides)
         # CFGGuider already cloned these options before OUTER_SAMPLE. Copy only
         # the mappings we replace, leaving other wrappers and sampler arguments
         # untouched. inner_sample's subsequent clone propagates this override.
         run_options = dict(previous_options)
         run_options["transformer_options"] = dict(transformer_options)
-        run_options["transformer_options"]["optimized_attention_override"] = override
+        run_options["transformer_options"]["optimized_attention_override"] = attention
         guider.model_options = run_options
         sampling_failed = False
         try:
             # Calling execute() here would re-enter this same wrapper.
             result = executor(*args, **kwargs)
-            override.sampling_status = "completed"
+            for override in overrides:
+                override.sampling_status = "completed"
             return result
         except BaseException as error:
             sampling_failed = True
             management = sys.modules.get("comfy.model_management")
             interrupt_type = getattr(management, "InterruptProcessingException", ())
             interrupted = not isinstance(error, Exception) or isinstance(error, interrupt_type)
-            override.sampling_status = "interrupted" if interrupted else "failed"
-            override.sampling_error_type = type(error).__name__
+            for override in overrides:
+                override.sampling_status = "interrupted" if interrupted else "failed"
+                override.sampling_error_type = type(error).__name__
             raise
         finally:
             try:
-                override.finalize()
-            except Exception:
-                if not sampling_failed:
-                    raise
-                LOGGER.exception("[AnimaAFM] finalization failed while preserving the sampler exception")
+                self.finalize_overrides(overrides, sampling_failed)
             finally:
                 guider.model_options = previous_options
+
+    @staticmethod
+    def finalize_overrides(overrides, sampling_failed):
+        first_error = None
+        for override in overrides:
+            try:
+                override.finalize()
+            except Exception as error:
+                if sampling_failed or first_error is not None:
+                    LOGGER.exception("[AnimaAFM] finalization failed while preserving the first exception")
+                else:
+                    first_error = error
+        if first_error is not None:
+            raise first_error
 
     def apply_model(self, executor, *args, **kwargs):
         transformer_options = kwargs.get("transformer_options")
         if transformer_options is None and len(args) > 5:
             transformer_options = args[5]
         override = transformer_options.get("optimized_attention_override") if isinstance(transformer_options, dict) else None
+        if isinstance(override, AnimaAFMAttentionChain):
+            return override.apply_model(transformer_options, executor, args, kwargs)
         if not isinstance(override, AnimaAFMAttentionOverride) or not override.managed_lifecycle:
             raise RuntimeError("Unsupported Anima AFM APPLY_MODEL path: no active outer sampling run.")
         override.begin_model_evaluation()
@@ -121,7 +178,20 @@ def record_post_input_spatial_shape(data):
     return data
 
 
-def install_sampling_lifecycle(model_patcher, config: AFMConfig) -> None:
+def install_sampling_lifecycle(model_patcher, config: AFMConfig) -> bool:
+    """Append an AFM configuration and return whether lifecycle hooks were added."""
+    model_options = model_patcher.model_options
+    transformer_options = model_options.setdefault("transformer_options", {})
+    if "optimized_attention_override" in transformer_options:
+        existing_override = transformer_options["optimized_attention_override"]
+        owner = getattr(existing_override, "__self__", None)
+        if not isinstance(owner, AnimaAFMSamplingLifecycle) or existing_override != owner.attention_outside_sampling:
+            raise ValueError("Anima AFM cannot be combined with an existing optimized_attention_override from another patch.")
+        # A cloned MODEL can feed multiple branches. Replace the immutable tuple
+        # on this clone so each downstream AFM node gets its own chain.
+        model_options[CONFIGS_KEY] += (config,)
+        return False
+
     try:
         from comfy.patcher_extension import WrappersMP
     except (ImportError, AttributeError) as error:
@@ -132,8 +202,10 @@ def install_sampling_lifecycle(model_patcher, config: AFMConfig) -> None:
     register_patch = getattr(model_patcher, "set_model_patch", None)
     if not callable(register_patch):
         raise RuntimeError("Unsupported ComfyUI version: Anima AFM requires ModelPatcher.set_model_patch for the post_input spatial hook.")
-    lifecycle = AnimaAFMSamplingLifecycle(config)
-    model_patcher.model_options.setdefault("transformer_options", {})["optimized_attention_override"] = lifecycle.attention_outside_sampling
+    lifecycle = AnimaAFMSamplingLifecycle()
+    model_options[CONFIGS_KEY] = (config,)
+    transformer_options["optimized_attention_override"] = lifecycle.attention_outside_sampling
     register(WrappersMP.OUTER_SAMPLE, WRAPPER_KEY, lifecycle.outer_sample)
     register(WrappersMP.APPLY_MODEL, WRAPPER_KEY, lifecycle.apply_model)
     register_patch(record_post_input_spatial_shape, "post_input")
+    return True

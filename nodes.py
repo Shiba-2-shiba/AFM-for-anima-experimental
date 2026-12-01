@@ -57,7 +57,8 @@ class AnimaAFMModelPatch(io.ComfyNode):
             display_name="Anima AFM Model Patch (Legacy)" if cls._legacy_entropy else "Anima AFM Model Patch",
             is_deprecated=cls._legacy_entropy,
             category="model_patches/anima",
-            description="Training-free AFM patch for Anima/Cosmos DiT cross-attention logits.",
+            description="Training-free AFM patch for Anima/Cosmos DiT cross-attention logits. "
+                        "Chain AFM nodes to set different progress windows. The downstream node wins in overlaps.",
             search_aliases=["anima afm", "attention frequency modulation", "cross attention fft"],
             is_experimental=True,
             inputs=[
@@ -193,12 +194,8 @@ class AnimaAFMModelPatch(io.ComfyNode):
         config.validate()
 
         patched = model.clone()
-        transformer_options = patched.model_options.setdefault("transformer_options", {})
-        if "optimized_attention_override" in transformer_options:
-            raise ValueError("Anima AFM cannot be combined with an existing optimized_attention_override patch yet.")
-
-        install_sampling_lifecycle(patched, config)
-        metadata_wrappers = install_anima_block_metadata_wrappers(patched)
+        installed = install_sampling_lifecycle(patched, config)
+        metadata_wrappers = install_anima_block_metadata_wrappers(patched) if installed else 0
         LOGGER.info(
             "[AnimaAFM] installed model patch mode=%s strength=%s cutoff=%s schedule=%s branch_mode=%s zero_strength_mode=%s metadata_wrappers=%s",
             mode,

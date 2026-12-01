@@ -22,6 +22,12 @@ The `entropy_preset` list sets entropy gating and its two coefficients. New node
 
 Existing API prompts can still use the original `AnimaAFMModelPatch` class with manual coefficients. The editor upgrades ordinary saved nodes with matching settings to the list. Nodes using other active coefficients or connected parameter sockets retain their legacy controls.
 
+### Chaining AFM nodes
+
+Connect `MODEL → Anima AFM Model Patch → Anima AFM Model Patch → KSampler` to use different AFM settings during a single sampling run. Both nodes use the progress of the full run. If their time windows overlap, the downstream node supplies the settings for that step, including at a shared boundary. Steps that fall outside every window use the model's original attention.
+
+The [Delta Mix 2.9B three-way comparison](examples/anima_afm_delta_mix_2.9b_compare_3way_chained.json) starts with an unpatched baseline and compares two chains. Both apply strength 0.15 through progress 0.40, then use strength 0.60 from 0.40 to 1.00. The center image uses entropy `off` throughout. The right image uses the `2.9B` preset in the downstream node.
+
 ## Model-specific workflows
 
 Open either JSON in ComfyUI to load the model, prompt, sampler, and AFM settings used in the onsen illustration study.
